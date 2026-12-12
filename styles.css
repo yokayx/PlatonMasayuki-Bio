@@ -234,24 +234,9 @@ html[data-season="winter"] .bulb { animation: bulb-glow 1.9s ease-in-out infinit
   50% { opacity: .38; filter: drop-shadow(0 0 1px currentColor); }
 }
 
-/* Сугробы: снежная «шапка» лежит сверху на кромке элемента и слегка свисает по краям. */
-html[data-season="winter"] .bio,
-html[data-season="winter"] .discord-card,
-html[data-season="winter"] .player,
-html[data-season="winter"] .team-card { position: relative; }
-html[data-season="winter"] .art-panel { overflow: clip; overflow-clip-margin: 26px; }
-html[data-season="winter"] .art-panel::before,
-html[data-season="winter"] .bio::before,
-html[data-season="winter"] .discord-card::before,
-html[data-season="winter"] .player::before,
-html[data-season="winter"] .team-card::before {
-  content: ""; position: absolute; left: -7px; right: -7px;
-  bottom: calc(100% - 4px); height: 13px; z-index: 2; pointer-events: none;
-  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 34' preserveAspectRatio='none'><defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffffff'/><stop offset='1' stop-color='%23dfe9f2'/></linearGradient></defs><path d='M0,26 C6.7,23.0 12.5,20.2 20.0,17.0 C27.5,13.8 36.3,9.2 45.0,7.0 C53.7,4.8 63.2,3.3 72.0,4.0 C80.8,4.7 90.3,8.8 98.0,11.0 C105.7,13.2 110.7,17.2 118.0,17.0 C125.3,16.8 134.0,11.8 142.0,10.0 C150.0,8.2 157.7,5.3 166.0,6.0 C174.3,6.7 183.3,11.7 192.0,14.0 C200.7,16.3 210.0,18.2 218.0,20.0 C226.0,21.8 232.7,23.3 240.0,25.0 L240,34 L0,34 Z' fill='url(%23s)'/></svg>") no-repeat center bottom / 100% 100%;
-  filter: drop-shadow(0 2px 3px rgba(0,0,0,.5));
-}
-html[data-season="winter"] .art-panel::before { height: 19px; left: -9px; right: -9px; bottom: 100%; }
-html[data-season="winter"] .bio::before { height: 22px; left: -10px; right: -10px; }
+/* Сугробы на карточках не нужны: снег лежит только сугробом внизу экрана.
+   .bio остаётся position:relative — от него позиционируется рамка .bio-lights. */
+html[data-season="winter"] .bio { position: relative; }
 
 /* ================= Новогодний декор ================= */
 
