@@ -54,14 +54,22 @@ audio.addEventListener('play', updatePlaybackState);
 audio.addEventListener('pause', updatePlaybackState);
 audio.addEventListener('error', () => { errorMessage.hidden = false; });
 
-// Капли на стекле: мелкие капли остаются на месте, крупные медленно стекают.
+// Осень — капли на стекле, зима — снег с редкими золотыми искрами.
+// Зимняя тема (data-season="winter") включается с 1 декабря по 10 января включительно.
 (() => {
   const canvas = document.querySelector('.rain');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let width = 0, height = 0, drops = [], frame = 0, last = 0;
+  let width = 0, height = 0, particles = [], frame = 0, last = 0;
+  let season = readSeason();
   const random = (min, max) => min + Math.random() * (max - min);
+
+  function readSeason() {
+    const now = new Date();
+    const month = now.getMonth();
+    return month === 11 || (month === 0 && now.getDate() <= 10) ? 'winter' : 'autumn';
+  }
 
   function makeDrop(initial = false) {
     const moving = Math.random() < 0.22;
@@ -73,6 +81,50 @@ audio.addEventListener('error', () => { errorMessage.hidden = false; });
       wobble: random(0, Math.PI * 2)
     };
   }
+  // Зима: мягкие снежинки, изредка — золотая искра.
+  function makeFlake(initial = false) {
+    const gold = Math.random() < .05;
+    const radius = gold ? random(.9, 1.6) : random(1.1, 3.4);
+    return {
+      gold, radius,
+      x: random(-10, width + 10),
+      y: initial ? random(0, height) : random(-height * .12, -8),
+      speed: random(16, 42) * (.65 + radius / 5),
+      drift: random(4, 16),
+      sway: random(.35, 1.1),
+      phase: random(0, Math.PI * 2),
+      opacity: gold ? random(.7, 1) : random(.3, .8)
+    };
+  }
+  function drawFlake(f, time) {
+    const twinkle = f.gold ? .55 + .45 * Math.sin(time / 260 + f.phase) : 1;
+    const opacity = Math.max(0, f.opacity * twinkle);
+    const halo = f.radius * 2.6;
+    const gradient = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, halo);
+    if (f.gold) {
+      gradient.addColorStop(0, `rgba(255,242,185,${opacity})`);
+      gradient.addColorStop(.35, `rgba(255,214,110,${opacity * .55})`);
+      gradient.addColorStop(1, 'rgba(255,200,80,0)');
+      ctx.fillStyle = gradient;
+      ctx.beginPath(); ctx.arc(f.x, f.y, halo, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = `rgba(255,238,175,${opacity * .85})`;
+      ctx.lineWidth = .7;
+      ctx.beginPath();
+      ctx.moveTo(f.x - f.radius * 3.2, f.y); ctx.lineTo(f.x + f.radius * 3.2, f.y);
+      ctx.moveTo(f.x, f.y - f.radius * 3.2); ctx.lineTo(f.x, f.y + f.radius * 3.2);
+      ctx.stroke();
+      return;
+    }
+    gradient.addColorStop(0, `rgba(255,255,255,${opacity})`);
+    gradient.addColorStop(.4, `rgba(244,248,255,${opacity * .6})`);
+    gradient.addColorStop(1, 'rgba(235,242,255,0)');
+    ctx.fillStyle = gradient;
+    ctx.beginPath(); ctx.arc(f.x, f.y, halo, 0, Math.PI * 2); ctx.fill();
+  }
+  function makeParticle(initial = false) {
+    return season === 'winter' ? makeFlake(initial) : makeDrop(initial);
+  }
+
   function resize() {
     width = window.innerWidth;
     height = window.innerHeight;
@@ -80,7 +132,7 @@ audio.addEventListener('error', () => { errorMessage.hidden = false; });
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    drops = Array.from({length: Math.min(220, Math.max(60, Math.round(width * height / 6500)))}, () => makeDrop(true));
+    particles = Array.from({length: Math.min(220, Math.max(60, Math.round(width * height / 6500)))}, () => makeParticle(true));
   }
   function drawDrop(d) {
     const r = d.radius;
@@ -115,12 +167,27 @@ audio.addEventListener('error', () => { errorMessage.hidden = false; });
     const dt = last ? Math.min((time - last) / 1000, .05) : 0;
     last = time;
     ctx.clearRect(0, 0, width, height);
-    for (let i = 0; i < drops.length; i++) {
-      const d = drops[i];
-      d.y += d.speed * dt;
-      if (d.moving) d.x += Math.sin(time / 1100 + d.wobble) * dt * 1.5;
-      if (d.y - d.trail > height) drops[i] = makeDrop();
-      drawDrop(drops[i]);
+    if (season === 'winter') {
+      for (let i = 0; i < particles.length; i++) {
+        const f = particles[i];
+        f.y += f.speed * dt;
+        f.x += Math.sin(time / 1000 * f.sway + f.phase) * f.drift * dt;
+        if (f.x < -24) f.x += width + 48;
+        else if (f.x > width + 24) f.x -= width + 48;
+        if (f.y - f.radius > height) {
+          particles[i] = makeFlake();
+          continue;
+        }
+        drawFlake(particles[i], time);
+      }
+    } else {
+      for (let i = 0; i < particles.length; i++) {
+        const d = particles[i];
+        d.y += d.speed * dt;
+        if (d.moving) d.x += Math.sin(time / 1100 + d.wobble) * dt * 1.5;
+        if (d.y - d.trail > height) particles[i] = makeDrop();
+        drawDrop(particles[i]);
+      }
     }
     frame = requestAnimationFrame(render);
   }
@@ -130,9 +197,20 @@ audio.addEventListener('error', () => { errorMessage.hidden = false; });
     ctx.clearRect(0, 0, width, height);
     if (!reducedMotion.matches && !document.hidden) frame = requestAnimationFrame(render);
   }
+  function syncSeason() {
+    const next = readSeason();
+    if (next === season) return;
+    season = next;
+    document.documentElement.dataset.season = season;
+    resize();
+    ctx.clearRect(0, 0, width, height);
+    last = 0;
+  }
   window.addEventListener('resize', resize);
   document.addEventListener('visibilitychange', syncMotion);
   reducedMotion.addEventListener('change', syncMotion);
+  setInterval(syncSeason, 30000);
+  document.documentElement.dataset.season = season;
   resize();
   syncMotion();
 })();

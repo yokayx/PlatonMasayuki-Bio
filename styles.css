@@ -217,3 +217,60 @@ h1 .nickname::after {
 .team-role { color: #999; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
 .team-card strong { font-size: 11px; line-height: 1.3; overflow-wrap: anywhere; }
 @media(max-width:420px) { .team-grid { grid-template-columns: 1fr; } .team-card img { width: 48px; height: 48px; } }
+
+/* ================= Сезонность ================= */
+/* data-season="winter" ставит скрипт: с 1 декабря по 10 января; иначе «autumn» (осень как была). */
+
+/* Гирлянда под шапкой: провисающий провод и мигающие лампочки. */
+.garland { display: none; line-height: 0; }
+html[data-season="winter"] .garland { display: block; }
+.garland svg { display: block; width: 100%; height: auto; }
+.garland-wire { fill: none; stroke: #4a4a4a; stroke-width: 1.6; }
+.bulb line { stroke: #565656; stroke-width: 1.4; }
+.bulb circle { fill: currentColor; }
+html[data-season="winter"] .bulb { animation: bulb-glow 1.9s ease-in-out infinite; }
+@keyframes bulb-glow {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
+  50% { opacity: .38; filter: drop-shadow(0 0 1px currentColor); }
+}
+
+/* Мишура на верхней кромке центральной карточки. */
+html[data-season="winter"] .bio { position: relative; }
+html[data-season="winter"] .bio::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 9px; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(105deg, rgba(255,255,255,0) 35%, rgba(255,255,255,.85) 50%, rgba(255,255,255,0) 65%),
+    linear-gradient(180deg, rgba(255,255,255,.3), rgba(0,0,0,.3)),
+    repeating-linear-gradient(90deg, #2f8a4f 0 3px, #ffd44a 3px 5px, #d14848 5px 7px, #aebfd6 7px 9px, #46a765 9px 11px, #ffed9e 11px 13px);
+  background-size: 220% 100%, 100% 100%, auto;
+  background-position: 120% 0, 0 0, 0 0;
+  animation: tinsel-shimmer 3.4s linear infinite;
+  box-shadow: 0 2px 4px rgba(0,0,0,.45);
+}
+@keyframes tinsel-shimmer {
+  to { background-position: -120% 0, 0 0, 0 0; }
+}
+
+/* Сугробы, накопившиеся на верхних кромках элементов интерфейса. */
+html[data-season="winter"] .discord-card,
+html[data-season="winter"] .player,
+html[data-season="winter"] .team-card { position: relative; }
+html[data-season="winter"] .discord-card::before,
+html[data-season="winter"] .player::before,
+html[data-season="winter"] .team-card::before {
+  content: ""; position: absolute; top: -1px; left: -1px; right: -1px; height: 9px; pointer-events: none;
+  background: linear-gradient(180deg, #ffffff 0%, #eef3f8 60%, #d9e2ec 100%);
+  border-radius: 0 0 14px 18px / 0 0 9px 9px;
+  box-shadow: 0 2px 5px rgba(0,0,0,.4), inset 0 -2px 3px rgba(150,170,190,.45);
+}
+html[data-season="winter"] .art-panel::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 12px; z-index: 2; pointer-events: none;
+  background:
+    radial-gradient(circle at 24% 45%, rgba(255,255,255,1) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 71% 62%, rgba(255,255,255,.95) 0 1.2px, transparent 1.8px),
+    linear-gradient(180deg, #ffffff 0%, #f3f7fb 55%, #dae3ec 100%);
+  border-radius: 0 0 22px 30px / 0 0 10px 10px;
+  box-shadow: 0 3px 7px rgba(0,0,0,.45), inset 0 -3px 5px rgba(148,167,188,.5);
+}
+html[data-season="winter"] .art-left::before { border-radius: 0 0 26px 9px / 0 0 10px 8px; }
+html[data-season="winter"] .art-right::before { border-radius: 0 0 9px 26px / 0 0 8px 10px; }
