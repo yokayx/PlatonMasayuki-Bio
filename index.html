@@ -7,16 +7,42 @@
   <meta name="description" content="Личная страница Platon Masayuki — администратора Blaine на GTA5RP.">
   <title>Platon Masayuki — Bio</title>
   <link rel="icon" href="assets/img/avatar.webp">
-  <link rel="stylesheet" href="styles.css?v=8">
-  <script src="script.js?v=4" defer></script>
+  <script>
+    // Сезон до первой отрисовки: зима — с 1 декабря по 10 января (см. readSeason в script.js).
+    (function () {
+      var now = new Date();
+      var month = now.getMonth();
+      document.documentElement.dataset.season =
+        month === 11 || (month === 0 && now.getDate() <= 10) ? 'winter' : 'autumn';
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=12">
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
   <canvas class="rain" aria-hidden="true"></canvas>
+  <div class="snow-bank" aria-hidden="true"></div>
   <div class="page-shell">
     <header class="topbar">
       <a class="wordmark" href="#top" aria-label="Platon Masayuki — наверх"><span>PLATON <span class="wordmark-muted">/</span> MASAYUKI</span></a>
       <div class="topbar-right">GTA5RP <span class="topbar-slash">/</span> BLAINE</div>
     </header>
+
+    <div class="garland" aria-hidden="true">
+      <svg viewBox="0 0 1200 42">
+        <path class="garland-wire" d="M0,8 Q60,32 120,8 Q180,32 240,8 Q300,32 360,8 Q420,32 480,8 Q540,32 600,8 Q660,32 720,8 Q780,32 840,8 Q900,32 960,8 Q1020,32 1080,8 Q1140,32 1200,8"/>
+        <g class="bulb" transform="translate(60 20)" style="color:#ffd44a;animation-delay:0s"><line x1="0" y1="0" x2="0" y2="5"/><circle cx="0" cy="9.5" r="4.5"/></g>
+        <g class="bulb" transform="translate(180 20)" style="color:#ff5f6b;animation-delay:.19s"><line x1="0" y1="0" x2="0" y2="5"/><circle cx="0" cy="9.5" r="4.5"/></g>
+        <g class="bulb" transform="translate(300 20)" style="color:#5ad46e;animation-delay:.38s"><line x1="0" y1="0" x2="0" y2="5"/><circle cx="0" cy="9.5" r="4.5"/></g>
+        <g class="bulb" transform="translate(420 20)" style="color:#62b6ff;animation-delay:.57s"><line x1="0" y1="0" x2="0" y2="5"/><circle cx="0" cy="9.5" r="4.5"/></g>
+        <g class="bulb" transform="translate(540 20)" style="color:#ff9ed8;animation-delay:.76s"><line x1="0" y1="0" x2="0" y2="5"/><circle cx="0" cy="9.5" r="4.5"/></g>
+        <g class="bulb" transform="translate(660 20)" style="color:#ffd44a;animation-delay:.95s"><line x1="0" y1="0" x2="0" y2="5"/><circle cx="0" cy="9.5" r="4.5"/></g>
+        <g class="bulb" transform="translate(780 20)" style="color:#ff5f6b;animation-delay:1.14s"><line x1="0" y1="0" x2="0" y2="5"/><circle cx="0" cy="9.5" r="4.5"/></g>
+        <g class="bulb" transform="translate(900 20)" style="color:#5ad46e;animation-delay:1.33s"><line x1="0" y1="0" x2="0" y2="5"/><circle cx="0" cy="9.5" r="4.5"/></g>
+        <g class="bulb" transform="translate(1020 20)" style="color:#62b6ff;animation-delay:1.52s"><line x1="0" y1="0" x2="0" y2="5"/><circle cx="0" cy="9.5" r="4.5"/></g>
+        <g class="bulb" transform="translate(1140 20)" style="color:#ff9ed8;animation-delay:1.71s"><line x1="0" y1="0" x2="0" y2="5"/><circle cx="0" cy="9.5" r="4.5"/></g>
+      </svg>
+    </div>
 
     <main id="top" class="layout">
       <aside class="art-panel art-left" aria-hidden="true">
@@ -27,6 +53,7 @@
       </aside>
 
       <section class="bio" aria-label="Профиль Platon Masayuki">
+        <div class="bio-lights" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <div class="bio-topline"><span>ПРОФИЛЬ</span><span>GTA5RP <span class="muted">/</span> BLAINE</span></div>
         <div class="profile">
           <div class="avatar-wrap"><img src="assets/img/avatar.webp" alt="Аватар Platon Masayuki"><span class="avatar-status" title="Профиль"></span></div>

@@ -217,3 +217,104 @@ h1 .nickname::after {
 .team-role { color: #999; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
 .team-card strong { font-size: 11px; line-height: 1.3; overflow-wrap: anywhere; }
 @media(max-width:420px) { .team-grid { grid-template-columns: 1fr; } .team-card img { width: 48px; height: 48px; } }
+
+/* ================= Сезонность ================= */
+/* data-season="winter" ставит скрипт: с 1 декабря по 10 января; иначе «autumn» (осень как была). */
+
+/* Гирлянда под шапкой: провисающий провод и мигающие лампочки. */
+.garland { display: none; line-height: 0; }
+html[data-season="winter"] .garland { display: block; }
+.garland svg { display: block; width: 100%; height: auto; }
+.garland-wire { fill: none; stroke: #4a4a4a; stroke-width: 1.6; }
+.bulb line { stroke: #565656; stroke-width: 1.4; }
+.bulb circle { fill: currentColor; }
+html[data-season="winter"] .bulb { animation: bulb-glow 1.9s ease-in-out infinite; }
+@keyframes bulb-glow {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
+  50% { opacity: .38; filter: drop-shadow(0 0 1px currentColor); }
+}
+
+/* Сугробы на карточках не нужны: снег лежит только сугробом внизу экрана.
+   .bio остаётся position:relative — от него позиционируется рамка .bio-lights. */
+html[data-season="winter"] .bio { position: relative; }
+
+/* ================= Новогодний декор ================= */
+
+/* Холодный зимний тон фона. */
+html[data-season="winter"] body { background: #0a0d13; }
+html[data-season="winter"] body:before {
+  background:
+    radial-gradient(ellipse at 50% 8%, #1c2532 0, transparent 55%),
+    repeating-linear-gradient(0deg, transparent 0, transparent 3px, rgba(255,255,255,.008) 4px);
+}
+
+/* Иней: фростовые виньетки и ледяные искры по углам экрана. */
+html[data-season="winter"] body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 4;
+  background:
+    radial-gradient(circle at 22px 26px, rgba(255,255,255,.75) 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 58px 74px, rgba(255,255,255,.5) 0 1px, transparent 2px),
+    radial-gradient(circle at calc(100% - 26px) 34px, rgba(255,255,255,.6) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at calc(100% - 70px) 82px, rgba(255,255,255,.45) 0 1px, transparent 2px),
+    radial-gradient(circle at 30px calc(100% - 60px), rgba(255,255,255,.55) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 76px calc(100% - 24px), rgba(255,255,255,.7) 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at calc(100% - 64px) calc(100% - 66px), rgba(255,255,255,.45) 0 1px, transparent 2px),
+    radial-gradient(circle at calc(100% - 24px) calc(100% - 26px), rgba(255,255,255,.75) 0 1.4px, transparent 2.4px),
+    radial-gradient(170px 130px at 0% 0%, rgba(200,225,255,.13), transparent 72%),
+    radial-gradient(170px 130px at 100% 0%, rgba(200,225,255,.13), transparent 72%),
+    radial-gradient(170px 130px at 0% 100%, rgba(200,225,255,.10), transparent 72%),
+    radial-gradient(170px 130px at 100% 100%, rgba(200,225,255,.10), transparent 72%),
+    linear-gradient(135deg, rgba(255,255,255,.09) 0, transparent 13%),
+    linear-gradient(225deg, rgba(255,255,255,.09) 0, transparent 13%),
+    linear-gradient(45deg, rgba(255,255,255,.06) 0, transparent 11%),
+    linear-gradient(315deg, rgba(255,255,255,.06) 0, transparent 11%);
+}
+
+/* Лампочки-рамка вокруг центральной карточки: огоньки бегут по контуру. */
+.bio-lights { display: none; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+html[data-season="winter"] .bio-lights { display: block; }
+.bio-lights i {
+  position: absolute; animation: lights-blink 1.9s ease-in-out infinite;
+  background-repeat: repeat;
+}
+@keyframes lights-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .3; }
+}
+.bio-lights i:nth-child(1),
+.bio-lights i:nth-child(3) {
+  height: 8px; left: 24px; right: 24px;
+  background-image:
+    radial-gradient(circle at 4px 4px, #ff5f6b 0 2px, rgba(255,95,107,.4) 2.7px, transparent 4.5px),
+    radial-gradient(circle at 4px 4px, #ffd44a 0 2px, rgba(255,212,74,.4) 2.7px, transparent 4.5px),
+    radial-gradient(circle at 4px 4px, #5ad46e 0 2px, rgba(90,212,110,.4) 2.7px, transparent 4.5px),
+    radial-gradient(circle at 4px 4px, #62b6ff 0 2px, rgba(98,182,255,.4) 2.7px, transparent 4.5px),
+    radial-gradient(circle at 4px 4px, #ff9ed8 0 2px, rgba(255,158,216,.4) 2.7px, transparent 4.5px);
+  background-size: 120px 8px;
+  background-position: 4px 0, 28px 0, 52px 0, 76px 0, 100px 0;
+}
+.bio-lights i:nth-child(2),
+.bio-lights i:nth-child(4) {
+  width: 8px; top: 24px; bottom: 24px;
+  background-image:
+    radial-gradient(circle at 4px 4px, #ff5f6b 0 2px, rgba(255,95,107,.4) 2.7px, transparent 4.5px),
+    radial-gradient(circle at 4px 4px, #ffd44a 0 2px, rgba(255,212,74,.4) 2.7px, transparent 4.5px),
+    radial-gradient(circle at 4px 4px, #5ad46e 0 2px, rgba(90,212,110,.4) 2.7px, transparent 4.5px),
+    radial-gradient(circle at 4px 4px, #62b6ff 0 2px, rgba(98,182,255,.4) 2.7px, transparent 4.5px),
+    radial-gradient(circle at 4px 4px, #ff9ed8 0 2px, rgba(255,158,216,.4) 2.7px, transparent 4.5px);
+  background-size: 8px 120px;
+  background-position: 0 4px, 0 28px, 0 52px, 0 76px, 0 100px;
+}
+.bio-lights i:nth-child(1) { top: -4px; animation-delay: 0s; }
+.bio-lights i:nth-child(2) { right: -4px; animation-delay: .475s; }
+.bio-lights i:nth-child(3) { bottom: -4px; animation-delay: .95s; }
+.bio-lights i:nth-child(4) { left: -4px; animation-delay: 1.425s; }
+
+/* Сугроб вдоль нижнего края экрана. */
+.snow-bank { display: none; }
+html[data-season="winter"] .snow-bank {
+  display: block; position: fixed; left: 0; right: 0; bottom: 0;
+  height: 30px; z-index: 4; pointer-events: none;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 34' preserveAspectRatio='none'><defs><linearGradient id='b' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffffff'/><stop offset='1' stop-color='%23dfe9f2'/></linearGradient></defs><path d='M0,16 C30,14.7 58,11.8 90,12.0 C122,12.2 155,17.5 190,17.0 C225,16.5 263,9.7 300,9.0 C337,8.3 373,13.3 410,13.0 C447,12.7 482,7.2 520,7.0 C558,6.8 602,11.8 640,12.0 C678,12.2 713,7.7 750,8.0 C787,8.3 823,13.7 860,14.0 C897,14.3 933,9.8 970,10.0 C1007,10.2 1042,14.7 1080,15.0 C1118,15.3 1160,13.0 1200,12.0 L1200,34 L0,34 Z' fill='url(%23b)'/></svg>") no-repeat center bottom / 100% 100%;
+  filter: drop-shadow(0 -2px 5px rgba(0,0,0,.4));
+}
